@@ -1,0 +1,1026 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "./styles/design-system.css";
+@import "./styles/layout.css";
+
+/* ─── Design Tokens ─────────────────────────────────────────────────────── */
+@theme {
+  /* Royal Blue Brand */
+  --color-primary:       #1e40af;
+  --color-primary-mid:   #2563eb;
+  --color-primary-light: #3b82f6;
+  --color-primary-bright:#60a5fa;
+  --color-primary-pale:  #93c5fd;
+
+  /* Electric accent */
+  --color-electric:      #0ea5e9;
+  --color-royal:         #1d4ed8;
+  --color-navy:          #1e3a8a;
+
+  /* Secondary accents */
+  --color-gold:    #f59e0b;
+  --color-gold-lt: #fbbf24;
+  --color-teal:    #0891b2;
+  --color-cyan:    #06b6d4;
+  --color-emerald: #10b981;
+  --color-violet:  #7c3aed;
+  --color-rose:    #f43f5e;
+
+  /* Deep Navy Surfaces */
+  --color-bg:           #03060f;
+  --color-bg-surface:   #060d1f;
+  --color-bg-card:      #0a1628;
+  --color-bg-elevated:  #0f1e35;
+  --color-bg-hover:     rgba(30,64,175,0.08);
+
+  /* Borders — blue-tinted */
+  --color-border:       rgba(59,130,246,0.12);
+  --color-border-hover: rgba(59,130,246,0.28);
+  --color-border-focus: rgba(37,99,235,0.7);
+  --color-border-gold:  rgba(245,158,11,0.3);
+
+  /* Text */
+  --color-text-primary:   #f0f6ff;
+  --color-text-secondary: #94b4d4;
+  --color-text-muted:     #4a6080;
+  --color-text-disabled:  #2a3a50;
+
+  /* Glows */
+  --glow-blue:   0 0 40px rgba(37,99,235,0.35), 0 0 80px rgba(37,99,235,0.12);
+  --glow-royal:  0 0 32px rgba(29,78,216,0.4),  0 0 64px rgba(29,78,216,0.15);
+  --glow-gold:   0 0 24px rgba(245,158,11,0.35);
+  --glow-cyan:   0 0 28px rgba(6,182,212,0.3);
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background-color: #03060f;
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgba(29,78,216,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 0%, rgba(14,165,233,0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(30,64,175,0.12) 0%, transparent 60%);
+  background-attachment: fixed;
+  color: #f0f6ff;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  line-height: 1.65;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar            { width: 6px; height: 6px; }
+::-webkit-scrollbar-track      { background: rgba(10,22,40,0.8); }
+::-webkit-scrollbar-thumb      { background: rgba(37,99,235,0.4); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover{ background: rgba(37,99,235,0.75); }
+
+/* ─── Typography ─────────────────────────────────────────────────────────── */
+h1 { font-size: 2.25rem;  font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+h2 { font-size: 1.625rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+h3 { font-size: 1.2rem;   font-weight: 600; letter-spacing: -0.01em; line-height: 1.4; }
+h4 { font-size: 1rem;     font-weight: 600; line-height: 1.4; }
+
+/* ─── Glass Surfaces — Blue-tinted ─────────────────────────────────────── */
+.glass {
+  background: linear-gradient(135deg,
+    rgba(10,22,40,0.85) 0%,
+    rgba(6,15,30,0.90) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(59,130,246,0.14);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(147,197,253,0.04);
+}
+
+.glass-heavy {
+  background: linear-gradient(135deg,
+    rgba(14,28,52,0.92) 0%,
+    rgba(10,18,38,0.95) 100%);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(59,130,246,0.22);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(147,197,253,0.06);
+}
+
+.glass-royal {
+  background: linear-gradient(135deg,
+    rgba(29,78,216,0.15) 0%,
+    rgba(10,22,40,0.88) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(59,130,246,0.25);
+  box-shadow: 0 4px 32px rgba(29,78,216,0.15), inset 0 1px 0 rgba(147,197,253,0.07);
+}
+
+/* ─── Gradient Text ─────────────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 40%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-gold {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 60%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-royal {
+  background: linear-gradient(135deg, #93c5fd 0%, #60a5fa 35%, #3b82f6 65%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glow Effects ──────────────────────────────────────────────────────── */
+.glow-blue   { box-shadow: 0 0 32px rgba(37,99,235,0.4),  0 0 64px rgba(37,99,235,0.15); }
+.glow-royal  { box-shadow: 0 0 28px rgba(29,78,216,0.45), 0 0 56px rgba(29,78,216,0.18); }
+.glow-cyan   { box-shadow: 0 0 28px rgba(6,182,212,0.35), 0 0 56px rgba(6,182,212,0.12); }
+.glow-gold   { box-shadow: 0 0 24px rgba(245,158,11,0.4), 0 0 48px rgba(245,158,11,0.15); }
+.glow-green  { box-shadow: 0 0 24px rgba(16,185,129,0.35); }
+
+/* ─── Gradient Borders ──────────────────────────────────────────────────── */
+.gradient-border {
+  background:
+    linear-gradient(#0a1628, #0a1628) padding-box,
+    linear-gradient(135deg, #1d4ed8, #3b82f6, #0ea5e9) border-box;
+  border: 1px solid transparent;
+}
+.gradient-border-gold {
+  background:
+    linear-gradient(#0a1628, #0a1628) padding-box,
+    linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b) border-box;
+  border: 1px solid transparent;
+}
+
+/* ─── Premium card with shimmer top line ────────────────────────────────── */
+.card-premium {
+  position: relative;
+  background: linear-gradient(135deg, rgba(10,22,40,0.9) 0%, rgba(6,14,28,0.95) 100%);
+  border: 1px solid rgba(59,130,246,0.18);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.card-premium::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #2563eb, #0ea5e9, transparent);
+  opacity: 0.8;
+}
+
+/* ─── Animations ─────────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 16px rgba(37,99,235,0.45); }
+  50%       { box-shadow: 0 0 36px rgba(37,99,235,0.85), 0 0 64px rgba(37,99,235,0.3); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(4); opacity: 0; }
+}
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(110%) scale(0.9); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes toast-out {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to   { opacity: 0; transform: translateX(110%) scale(0.9); }
+}
+@keyframes royal-pulse {
+  0%,100% { box-shadow: 0 0 20px rgba(37,99,235,0.5); }
+  50%      { box-shadow: 0 0 48px rgba(37,99,235,0.9), 0 0 80px rgba(14,165,233,0.4); }
+}
+@keyframes border-glow {
+  0%,100% { border-color: rgba(59,130,246,0.2); }
+  50%      { border-color: rgba(59,130,246,0.55); }
+}
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Animation utility classes */
+.animate-shimmer     { animation: shimmer 2s infinite; }
+.animate-pulse-glow  { animation: pulse-glow 2.5s ease-in-out infinite; }
+.animate-royal-pulse { animation: royal-pulse 2.5s ease-in-out infinite; }
+.animate-float       { animation: float 3.5s ease-in-out infinite; }
+.animate-spin-slow   { animation: spin-slow 10s linear infinite; }
+.animate-fade-in-up  { animation: fade-in-up 0.45s ease-out both; }
+.animate-fade-in     { animation: fade-in 0.3s ease-out both; }
+.animate-slide-right { animation: slide-in-right 0.38s ease-out both; }
+.animate-scale-in    { animation: scale-in 0.28s ease-out both; }
+.animate-count-up    { animation: count-up 0.55s ease-out both; }
+.animate-border-glow { animation: border-glow 2s ease-in-out infinite; }
+
+/* ─── Interactive States ─────────────────────────────────────────────────── */
+.hover-lift {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 20px rgba(37,99,235,0.15);
+}
+
+.hover-glow {
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.hover-glow:hover {
+  box-shadow: 0 0 28px rgba(37,99,235,0.3);
+  border-color: rgba(59,130,246,0.4);
+}
+
+.hover-royal {
+  transition: all 0.22s ease;
+}
+.hover-royal:hover {
+  background: rgba(29,78,216,0.12);
+  border-color: rgba(59,130,246,0.35);
+  box-shadow: 0 0 24px rgba(37,99,235,0.2);
+  transform: translateY(-2px);
+}
+
+/* ─── Focus ring ─────────────────────────────────────────────────────────── */
+.focus-ring:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.2);
+}
+
+/* ─── Ripple ─────────────────────────────────────────────────────────────── */
+.ripple-container { position: relative; overflow: hidden; }
+.ripple-container .ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(147,197,253,0.25);
+  pointer-events: none;
+  animation: ripple 0.65s linear;
+}
+
+/* ─── Background patterns ─────────────────────────────────────────────────── */
+.bg-mesh {
+  background-color: #03060f;
+  background-image:
+    radial-gradient(ellipse at 20% 15%, rgba(29,78,216,0.2) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 85%, rgba(14,165,233,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 60% 5%,  rgba(124,58,237,0.07) 0%, transparent 45%);
+  background-attachment: fixed;
+}
+
+.card-grid-pattern {
+  background-image:
+    linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ─── Skeleton shimmer ───────────────────────────────────────────────────── */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(59,130,246,0.06);
+  border-radius: 8px;
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(147,197,253,0.08) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+/* ─── Status dots ────────────────────────────────────────────────────────── */
+.status-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.status-dot.online  { background: #10b981; box-shadow: 0 0 10px rgba(16,185,129,0.7); }
+.status-dot.away    { background: #f59e0b; box-shadow: 0 0 10px rgba(245,158,11,0.7); }
+.status-dot.offline { background: #334155; }
+
+/* ─── Animated gradient button ──────────────────────────────────────────── */
+.btn-gradient-animated {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb, #0ea5e9, #1d4ed8);
+  background-size: 300% 300%;
+  animation: gradient-shift 3.5s ease infinite;
+}
+
+/* ─── Progress bars ──────────────────────────────────────────────────────── */
+.progress-bar-track {
+  background: rgba(59,130,246,0.08);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(90deg, #1d4ed8, #2563eb, #0ea5e9);
+  box-shadow: 0 0 12px rgba(37,99,235,0.5);
+}
+.progress-bar-fill.cyan   { background: linear-gradient(90deg, #0891b2, #0ea5e9); box-shadow: 0 0 10px rgba(8,145,178,0.5); }
+.progress-bar-fill.green  { background: linear-gradient(90deg, #059669, #10b981); box-shadow: 0 0 10px rgba(16,185,129,0.5); }
+.progress-bar-fill.gold   { background: linear-gradient(90deg, #d97706, #f59e0b); box-shadow: 0 0 10px rgba(245,158,11,0.5); }
+.progress-bar-fill.red    { background: linear-gradient(90deg, #dc2626, #f43f5e); box-shadow: 0 0 10px rgba(244,63,94,0.4); }
+
+/* ─── Toast ──────────────────────────────────────────────────────────────── */
+.toast-enter { animation: toast-in 0.38s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+.toast-exit  { animation: toast-out 0.28s ease-in forwards; }
+
+/* ─── Code blocks ────────────────────────────────────────────────────────── */
+code, pre {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 0.875em;
+}
+pre {
+  background: rgba(0,5,15,0.75);
+  border: 1px solid rgba(59,130,246,0.18);
+  border-radius: 12px;
+  padding: 1.25rem;
+  overflow-x: auto;
+  box-shadow: inset 0 1px 0 rgba(147,197,253,0.04);
+}
+
+/* ─── Noise texture ──────────────────────────────────────────────────────── */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ─── Spacious page content padding ─────────────────────────────────────── */
+.page-content {
+  padding: 2rem 2.5rem;
+  max-width: 1700px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .page-content { padding: 1.25rem 1rem; }
+  h1 { font-size: 1.625rem; }
+  h2 { font-size: 1.25rem; }
+}
+
+/* ─── Royal badge ────────────────────────────────────────────────────────── */
+.badge-royal {
+  background: linear-gradient(135deg, rgba(29,78,216,0.3), rgba(14,165,233,0.2));
+  border: 1px solid rgba(59,130,246,0.4);
+  color: #93c5fd;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 99px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ─── Section divider ────────────────────────────────────────────────────── */
+.divider-royal {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(59,130,246,0.3), transparent);
+}
+
+/* ─── Input fields ───────────────────────────────────────────────────────── */
+input, textarea, select {
+  color-scheme: dark;
+}
+input::placeholder, textarea::placeholder {
+  color: #3a5070;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ROYAL BLUE OVERRIDE — Eliminate old indigo/purple token usage globally
+   These CSS overrides ensure consistent blue-first palette everywhere
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Active / selected state (replaces all bg-blue-600/20 uses) ──────── */
+.royal-active {
+  background: rgba(29,78,216,0.18);
+  border-color: rgba(59,130,246,0.4);
+  color: #93c5fd;
+}
+.royal-active-sm {
+  background: rgba(29,78,216,0.15);
+  border-color: rgba(59,130,246,0.35);
+  color: #60a5fa;
+}
+
+/* ─── Page header — consistent across all pages ─────────────────────────── */
+.page-header { margin-bottom: 2rem; }
+.page-title {
+  font-size: 1.875rem;
+  font-weight: 800;
+  color: #f0f6ff;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 0.375rem;
+}
+.page-subtitle {
+  font-size: 0.875rem;
+  color: #4a6080;
+  line-height: 1.55;
+}
+
+/* ─── Section card header ────────────────────────────────────────────────── */
+.section-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #f0f6ff;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ─── Filter pill — active state ────────────────────────────────────────── */
+.pill-active {
+  background: rgba(29,78,216,0.2) !important;
+  border-color: rgba(59,130,246,0.45) !important;
+  color: #93c5fd !important;
+}
+.pill-inactive {
+  border-color: rgba(59,130,246,0.12);
+  color: #4a6080;
+}
+.pill-inactive:hover {
+  border-color: rgba(59,130,246,0.3);
+  color: #94b4d4;
+}
+
+/* ─── AI Drawers — unified dark navy panel ───────────────────────────────── */
+.ai-drawer {
+  background: linear-gradient(160deg, #050d1f 0%, #030810 100%);
+  border-left: 1px solid rgba(59,130,246,0.2);
+  box-shadow: -8px 0 48px rgba(0,0,0,0.6);
+}
+.ai-drawer-header {
+  border-bottom: 1px solid rgba(59,130,246,0.12);
+  background: linear-gradient(90deg, rgba(29,78,216,0.08), rgba(14,165,233,0.04));
+}
+.ai-drawer-action-btn {
+  background: rgba(10,22,40,0.6);
+  border: 1px solid rgba(59,130,246,0.18);
+  color: #94b4d4;
+  transition: all 0.15s ease;
+}
+.ai-drawer-action-btn:hover {
+  background: rgba(29,78,216,0.15);
+  border-color: rgba(59,130,246,0.4);
+  color: #93c5fd;
+}
+.ai-drawer-action-btn.active {
+  background: rgba(29,78,216,0.25);
+  border-color: rgba(59,130,246,0.5);
+  color: #60a5fa;
+  box-shadow: 0 0 12px rgba(29,78,216,0.2);
+}
+
+/* ─── Loading spinner — always blue ─────────────────────────────────────── */
+.spinner-blue {
+  color: #3b82f6;
+}
+
+/* ─── Heatmap cells — blue scale ─────────────────────────────────────────── */
+.heatmap-0 { background: rgba(59,130,246,0.05); }
+.heatmap-1 { background: rgba(37,99,235,0.2); }
+.heatmap-2 { background: rgba(37,99,235,0.45); }
+.heatmap-3 { background: rgba(37,99,235,0.75); box-shadow: 0 0 6px rgba(37,99,235,0.4); }
+
+/* ─── Form inputs — unified ──────────────────────────────────────────────── */
+.royal-input {
+  width: 100%;
+  background: rgba(10,22,40,0.7);
+  border: 1px solid rgba(59,130,246,0.18);
+  border-radius: 12px;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  color: #f0f6ff;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.royal-input:focus {
+  border-color: rgba(37,99,235,0.65);
+  box-shadow: 0 0 0 3px rgba(29,78,216,0.12);
+}
+.royal-input::placeholder { color: #2a4060; }
+
+/* ─── Select dropdowns ───────────────────────────────────────────────────── */
+select.royal-input {
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+
+/* ─── Tab bar — pill style ───────────────────────────────────────────────── */
+.tab-bar {
+  display: flex;
+  gap: 0.375rem;
+  padding: 0.25rem;
+  background: rgba(10,22,40,0.7);
+  border: 1px solid rgba(59,130,246,0.12);
+  border-radius: 14px;
+  width: fit-content;
+}
+.tab-pill {
+  padding: 0.375rem 1rem;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  color: #4a6080;
+  border: 1px solid transparent;
+}
+.tab-pill.active {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb, #0ea5e9);
+  color: white;
+  border-color: rgba(59,130,246,0.4);
+  box-shadow: 0 2px 12px rgba(29,78,216,0.35);
+}
+.tab-pill:not(.active):hover { color: #94b4d4; background: rgba(29,78,216,0.08); }
+
+/* ─── Tags / filter chips — unified ─────────────────────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid rgba(59,130,246,0.15);
+  color: #4a6080;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.chip:hover { border-color: rgba(59,130,246,0.35); color: #94b4d4; }
+.chip.active { background: rgba(29,78,216,0.18); border-color: rgba(59,130,246,0.45); color: #93c5fd; }
+
+/* ─── Difficulty badges ──────────────────────────────────────────────────── */
+.diff-easy   { color: #34d399; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.25); }
+.diff-medium { color: #fbbf24; background: rgba(245,158,11,0.1);  border: 1px solid rgba(245,158,11,0.25); }
+.diff-hard   { color: #fb7185; background: rgba(244,63,94,0.1);   border: 1px solid rgba(244,63,94,0.25); }
+
+/* ─── Back button ────────────────────────────────────────────────────────── */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #4a6080;
+  transition: color 0.15s ease;
+}
+.back-btn:hover { color: #93c5fd; }
+
+/* ─── Section glow blob (replaces bg-blue-600/10 blobs) ───────────────── */
+.blob-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+}
+.blob-blue   { background: rgba(29,78,216,0.12); }
+.blob-cyan   { background: rgba(14,165,233,0.08); }
+
+/* ─── Podium XP label ────────────────────────────────────────────────────── */
+.xp-label { color: #60a5fa; font-size: 0.75rem; font-weight: 700; }
+
+/* ─── Rank chip ──────────────────────────────────────────────────────────── */
+.rank-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(29,78,216,0.12);
+  border: 1px solid rgba(59,130,246,0.25);
+  border-radius: 99px;
+}
+
+/* ─── Table header ───────────────────────────────────────────────────────── */
+.table-header {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #2a4060;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+/* ─── My row in tables ───────────────────────────────────────────────────── */
+.my-row { background: rgba(29,78,216,0.07); border-color: rgba(59,130,246,0.2); }
+
+/* ─── Score value coloring ───────────────────────────────────────────────── */
+.score-high { color: #34d399; }
+.score-mid  { color: #fbbf24; }
+.score-low  { color: #94b4d4; }
+
+/* ─── AI response text ───────────────────────────────────────────────────── */
+.ai-response {
+  font-size: 0.875rem;
+  color: #94b4d4;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+/* ─── Subheader label ────────────────────────────────────────────────────── */
+.label-xs {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #2a4060;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ════════════════════════════════════════════════════════════
+   SPACIOUS LAYOUT SYSTEM — Linear / Stripe / Vercel feel
+   Every section breathes. Pages scroll naturally.
+   ════════════════════════════════════════════════════════════ */
+
+/* ─── Core page spacing ────────────────────────────────────── */
+.space-y-12 > * + * { margin-top: 48px; }
+.space-y-10 > * + * { margin-top: 40px; }
+.space-y-8  > * + * { margin-top: 32px; }
+
+/* ─── Section header pattern ─────────────────────────────────  */
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.section-h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #f0f6ff;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.section-desc {
+  font-size: 0.8125rem;
+  color: #4a6080;
+  line-height: 1.5;
+}
+
+/* ─── Card — premium feel ────────────────────────────────────  */
+.glass {
+  background: linear-gradient(135deg, rgba(10,22,40,0.9) 0%, rgba(6,14,28,0.94) 100%) !important;
+  border: 1px solid rgba(59,130,246,0.13) !important;
+  box-shadow: 0 4px 28px rgba(0,0,0,0.35), inset 0 1px 0 rgba(147,197,253,0.03) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.glass:hover {
+  border-color: rgba(59,130,246,0.2) !important;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(147,197,253,0.05) !important;
+}
+.rounded-2xl { border-radius: 16px !important; }
+.rounded-xl  { border-radius: 14px !important; }
+
+/* ─── Generous card padding ───────────────────────────────── */
+.glass.p-8, .cf-card.p-8 { padding: 32px !important; }
+.glass.p-7, .cf-card.p-7 { padding: 28px !important; }
+.glass.p-6, .cf-card.p-6 { padding: 24px !important; }
+
+/* ─── Page header ─────────────────────────────────────────── */
+.page-title {
+  font-size: clamp(1.5rem, 2.5vw, 2rem) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.1 !important;
+  color: #f0f6ff !important;
+  margin-bottom: 6px !important;
+}
+.page-subtitle {
+  font-size: 0.9375rem !important;
+  color: #4a6080 !important;
+  line-height: 1.6 !important;
+}
+.mb-12 { margin-bottom: 48px !important; }
+.mb-10 { margin-bottom: 40px !important; }
+
+/* ─── Typography scale ────────────────────────────────────── */
+h1, h2, h3, h4, h5 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+body { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; line-height: 1.65; }
+
+/* ─── Form inputs — taller for breathing room ──────────────── */
+input:not([type=checkbox]):not([type=radio]),
+textarea,
+select {
+  font-family: inherit;
+  font-size: 0.9375rem;
+  min-height: 44px;
+  line-height: 1.5;
+}
+
+/* ─── Stat cards — equal height via grid ───────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.stats-grid > * { min-height: 180px; }
+
+@media (max-width: 1279px) { .stats-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 767px)  { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* ─── Challenge grid ──────────────────────────────────────── */
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.challenge-grid > * { min-height: 220px; }
+
+@media (max-width: 1023px) { .challenge-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 639px)  { .challenge-grid { grid-template-columns: 1fr; } }
+
+/* ─── Quick access grid ───────────────────────────────────── */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.quick-grid > * { min-height: 180px; }
+
+@media (max-width: 1023px) { .quick-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 639px)  { .quick-grid { grid-template-columns: 1fr; } }
+
+/* ─── Leaderboard table ────────────────────────────────────── */
+.lb-table { width: 100%; border-collapse: collapse; }
+.lb-table th { padding: 12px 20px; font-size: 11px; font-weight: 700; color: #2a4060; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid rgba(59,130,246,0.1); }
+.lb-table td { padding: 16px 20px; vertical-align: middle; border-bottom: 1px solid rgba(59,130,246,0.06); font-size: 14px; }
+.lb-table tr:last-child td { border-bottom: none; }
+.lb-table tr:hover td { background: rgba(29,78,216,0.04); }
+
+/* ─── Chart containers ─────────────────────────────────────── */
+.chart-card {
+  background: linear-gradient(135deg, rgba(10,22,40,0.9) 0%, rgba(6,14,28,0.94) 100%);
+  border: 1px solid rgba(59,130,246,0.13);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 4px 28px rgba(0,0,0,0.35);
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+}
+.chart-card h3 { font-size: 15px; font-weight: 700; color: #f0f6ff; margin-bottom: 24px; display: flex; align-items: center; gap: 8px; }
+
+/* ─── Filter bar ───────────────────────────────────────────── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.filter-bar input, .filter-bar select {
+  height: 44px !important;
+  border-radius: 12px !important;
+  padding: 0 16px !important;
+  font-size: 14px !important;
+}
+
+/* ─── Responsive page padding override ─────────────────────── */
+@media (max-width: 1280px) {
+  .app-content-wrapper { padding-left: 32px !important; padding-right: 32px !important; }
+}
+@media (max-width: 1023px) {
+  .app-content-wrapper { padding-left: 24px !important; padding-right: 24px !important; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 767px) {
+  .app-content-wrapper { padding-left: 16px !important; padding-right: 16px !important; padding-top: 24px !important; }
+  .space-y-12 > * + * { margin-top: 32px; }
+  .space-y-10 > * + * { margin-top: 28px; }
+  .page-title { font-size: 1.5rem !important; }
+}
+
+/* ─── Hover lift — more pronounced ─────────────────────────── */
+.hover-lift { transition: transform 0.22s ease, box-shadow 0.22s ease; }
+.hover-lift:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5) !important;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(37,99,235,0.3); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(37,99,235,0.6); }
+
+/* ─── Sidebar item spacing ──────────────────────────────────── */
+nav .space-y-0\\.5 > * + * { margin-top: 2px !important; }
+
+/* ════════════════════════════════════════════════════════════════
+   SPACIOUS SPLIT SYSTEM
+   Every inner page column split gets more breathing room.
+   Applied globally so no page feels compressed.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ─── Content wrapper — maximum breathing room ─────────────────── */
+.app-content-wrapper {
+  padding: 56px 56px 96px !important;
+  max-width: 1520px !important;
+}
+@media (max-width: 1400px) { .app-content-wrapper { padding: 48px 48px 80px !important; } }
+@media (max-width: 1280px) { .app-content-wrapper { padding: 40px 36px 80px !important; } }
+@media (max-width: 1023px) { .app-content-wrapper { padding: 32px 24px 80px !important; } }
+@media (max-width: 767px)  { .app-content-wrapper { padding: 24px 16px 96px !important; } }
+
+/* ─── All 2-col grid gaps ────────────────────────────────────────── */
+.grid { gap: 28px; }
+.gap-8  { gap: 32px !important; }
+.gap-7  { gap: 28px !important; }
+.gap-6  { gap: 24px !important; }
+.gap-5  { gap: 20px !important; }
+
+/* ─── Generous vertical rhythm for all pages ────────────────────── */
+.space-y-16 > * + * { margin-top: 64px !important; }
+.space-y-14 > * + * { margin-top: 56px !important; }
+.space-y-12 > * + * { margin-top: 48px !important; }
+.space-y-10 > * + * { margin-top: 40px !important; }
+.space-y-8  > * + * { margin-top: 32px !important; }
+.space-y-7  > * + * { margin-top: 28px !important; }
+
+/* ─── Card padding — always generous ────────────────────────────── */
+.glass.p-9, .p-9  { padding: 36px !important; }
+.glass.p-8, .p-8  { padding: 32px !important; }
+.glass.p-7, .p-7  { padding: 28px !important; }
+.p-6              { padding: 24px !important; }
+.p-5              { padding: 20px !important; }
+
+/* ─── Page headers — consistent large spacing ────────────────────── */
+.mb-14 { margin-bottom: 56px !important; }
+.mb-12 { margin-bottom: 48px !important; }
+.mb-10 { margin-bottom: 40px !important; }
+.mb-8  { margin-bottom: 32px !important; }
+
+/* ─── Split column layouts — wider left panels ───────────────────── */
+/* Resume sidebar */
+[class*="grid-cols-[420px_1fr]"] { grid-template-columns: 420px 1fr !important; }
+[class*="grid-cols-[400px_1fr]"] { grid-template-columns: 400px 1fr !important; }
+[class*="grid-cols-[380px_1fr]"] { grid-template-columns: 380px 1fr !important; }
+[class*="grid-cols-[360px_1fr]"] { grid-template-columns: 360px 1fr !important; }
+[class*="grid-cols-[340px_1fr]"] { grid-template-columns: 340px 1fr !important; }
+
+/* ─── Glass card consistent radius and shadow ────────────────────── */
+.glass {
+  border-radius: 18px !important;
+  padding: 0;
+}
+.rounded-2xl { border-radius: 18px !important; }
+.rounded-xl  { border-radius: 14px !important; }
+.rounded-lg  { border-radius: 10px !important; }
+
+/* ─── Typography spacing ──────────────────────────────────────────── */
+p { line-height: 1.7; }
+.text-sm  { font-size: 0.9rem; line-height: 1.65; }
+.text-xs  { font-size: 0.78rem; line-height: 1.6; }
+.text-base{ font-size: 1rem; line-height: 1.7; }
+
+/* ─── Heading sizes ──────────────────────────────────────────────── */
+.page-title {
+  font-size: clamp(1.625rem, 2.5vw, 2.125rem) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.1 !important;
+  margin-bottom: 8px !important;
+}
+.page-subtitle {
+  font-size: 1rem !important;
+  color: #4a6080 !important;
+  line-height: 1.65 !important;
+}
+
+/* ─── Section title ──────────────────────────────────────────────── */
+.section-title {
+  font-size: 1.0625rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 24px !important;
+}
+
+/* ─── Form inputs — tall, easy to click ──────────────────────────── */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea,
+select {
+  min-height: 48px;
+  padding: 12px 16px !important;
+  font-size: 0.9375rem !important;
+  border-radius: 12px !important;
+  line-height: 1.5;
+}
+
+/* ─── Buttons — taller ───────────────────────────────────────────── */
+button.h-9, .h-9 { height: 40px !important; }
+button.h-11, .h-11 { height: 48px !important; }
+
+/* ─── Sidebar nav items — more height ───────────────────────────── */
+nav a, nav button { min-height: 44px; }
+
+/* ─── Table cells — more room ────────────────────────────────────── */
+th { padding: 16px 24px !important; }
+td { padding: 16px 24px !important; }
+
+/* ─── Topic/subject grids ─────────────────────────────────────────── */
+[class*="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"],
+[class*="grid-cols-1 sm:grid-cols-2 xl:grid-cols-4"],
+[class*="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"] {
+  gap: 28px !important;
+}
+
+/* ─── Leaderboard / analytics gaps ───────────────────────────────── */
+[class*="grid-cols-1 lg:grid-cols-2"] { gap: 32px !important; }
+[class*="grid-cols-2 lg:grid-cols-4"] { gap: 24px !important; }
+
+/* ─── Chip / pill spacing ─────────────────────────────────────────── */
+.chip { padding: 6px 14px !important; font-size: 0.78rem !important; height: 32px !important; }
+
+/* ─── Progress bars — visible thickness ─────────────────────────── */
+.h-1   { height: 4px !important; }
+.h-1\.5 { height: 5px !important; }
+.h-2   { height: 6px !important; }
+.h-2\.5 { height: 7px !important; }
+
+/* ─── AI drawer wider on large screens ──────────────────────────── */
+@media (min-width: 1400px) {
+  .ai-drawer { max-width: 520px !important; }
+}
+.ai-drawer { width: 100%; max-width: 480px; }
+
+/* ─── Empty states — more padding ───────────────────────────────── */
+.cf-empty { padding: 80px 40px !important; }
+
+/* ─── Loading states ──────────────────────────────────────────────── */
+.flex.items-center.justify-center.h-64,
+.flex.items-center.justify-center.h-80 {
+  min-height: 320px;
+}
+
+/* ─── Filter bars ─────────────────────────────────────────────────── */
+.flex.gap-3.mb-8,
+.flex.gap-4.mb-8,
+.flex.gap-5.mb-8 {
+  margin-bottom: 32px !important;
+}
+
+/* ─── Responsive: split columns stack on tablet ──────────────────── */
+@media (max-width: 1023px) {
+  [class*="lg:grid-cols-\[420px_1fr\]"],
+  [class*="lg:grid-cols-\[400px_1fr\]"],
+  [class*="lg:grid-cols-\[380px_1fr\]"],
+  [class*="lg:grid-cols-\[360px_1fr\]"],
+  [class*="lg:grid-cols-\[340px_1fr\]"],
+  [class*="lg:grid-cols-\[320px_1fr\]"],
+  [class*="lg:grid-cols-\[300px_1fr\]"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ─── Animate page entrance with slight upward drift ─────────────── */
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

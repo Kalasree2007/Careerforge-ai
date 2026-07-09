@@ -1,0 +1,579 @@
+/*
+ * ═══════════════════════════════════════════════════════════════════
+ * CAREERFORGE AI — GLOBAL ALIGNMENT & SPLIT SYSTEM
+ * One file that governs all layout, spacing, and column splits.
+ * ═══════════════════════════════════════════════════════════════════
+ *
+ * RULES:
+ *  1. All page content max-width 1520px, centered
+ *  2. Generous page padding: 56px top/bottom, 60px left/right
+ *  3. All two-panel splits: left panel min 400px
+ *  4. All grids use gap: 28px minimum
+ *  5. All cards: padding 32px, radius 18px
+ *  6. All section gaps: 48px+
+ *  7. No component should feel squeezed
+ */
+
+/* ─── PAGE CONTAINER ──────────────────────────────────────────────── */
+.app-content-wrapper {
+  max-width: 1520px !important;
+  width: 100%;
+  margin: 0 auto;
+  padding: 56px 60px 100px !important;
+}
+
+@media (max-width: 1400px) { .app-content-wrapper { padding: 48px 48px 88px !important; } }
+@media (max-width: 1280px) { .app-content-wrapper { padding: 44px 40px 80px !important; } }
+@media (max-width: 1023px) { .app-content-wrapper { padding: 36px 28px 80px !important; } }
+@media (max-width: 767px)  { .app-content-wrapper { padding: 24px 16px 96px !important; } }
+
+/* ─── VERTICAL SECTION RHYTHM ──────────────────────────────────────── */
+/* Between major sections */
+.space-y-16 > * + * { margin-top: 64px !important; }
+.space-y-14 > * + * { margin-top: 56px !important; }
+.space-y-12 > * + * { margin-top: 48px !important; }
+.space-y-10 > * + * { margin-top: 40px !important; }
+.space-y-8  > * + * { margin-top: 32px !important; }
+.space-y-7  > * + * { margin-top: 28px !important; }
+.space-y-6  > * + * { margin-top: 24px !important; }
+.space-y-5  > * + * { margin-top: 20px !important; }
+.space-y-4  > * + * { margin-top: 16px !important; }
+.space-y-3  > * + * { margin-top: 12px !important; }
+.space-y-2  > * + * { margin-top: 8px !important; }
+.space-y-1  > * + * { margin-top: 4px !important; }
+
+/* ─── GRID GAP SCALE ──────────────────────────────────────────────── */
+.gap-8  { gap: 32px !important; }
+.gap-7  { gap: 28px !important; }
+.gap-6  { gap: 24px !important; }
+.gap-5  { gap: 20px !important; }
+.gap-4  { gap: 16px !important; }
+.gap-3  { gap: 12px !important; }
+.gap-2  { gap: 8px !important; }
+
+/* Default grid gap */
+.grid { gap: 28px; }
+
+/* ─── MARGIN SCALE ─────────────────────────────────────────────────── */
+.mb-14 { margin-bottom: 56px !important; }
+.mb-12 { margin-bottom: 48px !important; }
+.mb-10 { margin-bottom: 40px !important; }
+.mb-8  { margin-bottom: 32px !important; }
+.mb-6  { margin-bottom: 24px !important; }
+.mb-5  { margin-bottom: 20px !important; }
+.mb-4  { margin-bottom: 16px !important; }
+.mb-3  { margin-bottom: 12px !important; }
+.mt-8  { margin-top: 32px !important; }
+.mt-6  { margin-top: 24px !important; }
+.mt-4  { margin-top: 16px !important; }
+
+/* ─── CARD SYSTEM ──────────────────────────────────────────────────── */
+.glass {
+  border-radius: 18px !important;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(147,197,253,0.04) !important;
+  background: linear-gradient(135deg, rgba(10,22,40,0.92) 0%, rgba(6,14,28,0.96) 100%) !important;
+  border: 1px solid rgba(59,130,246,0.14) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.glass:hover {
+  border-color: rgba(59,130,246,0.24) !important;
+  box-shadow: 0 8px 48px rgba(0,0,0,0.5), inset 0 1px 0 rgba(147,197,253,0.06) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Card padding classes */
+.p-9  { padding: 36px !important; }
+.p-8  { padding: 32px !important; }
+.p-7  { padding: 28px !important; }
+.p-6  { padding: 24px !important; }
+.p-5  { padding: 20px !important; }
+.p-4  { padding: 16px !important; }
+.p-3  { padding: 12px !important; }
+
+/* ─── BORDER RADIUS ────────────────────────────────────────────────── */
+.rounded-2xl { border-radius: 18px !important; }
+.rounded-xl  { border-radius: 14px !important; }
+.rounded-lg  { border-radius: 10px !important; }
+.rounded-md  { border-radius: 8px !important; }
+.rounded     { border-radius: 6px !important; }
+
+/* ─── TWO-PANEL SPLIT LAYOUTS ──────────────────────────────────────── */
+/*
+ * All two-panel layouts get proper wide splits.
+ * Left panel is always at least 400–440px.
+ * Gap between panels is always 32px+.
+ *
+ * These classes are used by: CodingPage, ResumePage,
+ * RoadmapPage, ProfilePage, TechnicalPage, SettingsPage
+ */
+
+/* Problem detail (Coding page) — full viewport height split */
+.problem-split {
+  display: flex;
+  gap: 24px;
+  height: calc(100vh - 130px);
+  min-height: 600px;
+}
+.problem-split-left {
+  width: 46%;
+  min-width: 400px;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.problem-split-right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Resume builder split */
+.resume-split {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* Roadmap split */
+.roadmap-split {
+  display: grid;
+  grid-template-columns: 440px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* Profile split */
+.profile-split {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* Settings 2-col */
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+/* Technical subject detail — tabs + content */
+.subject-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Generic 2-col with left sidebar */
+.sidebar-split {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* Generic 3-col grid */
+.col-3-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* Responsive: all splits → single col on tablet/mobile */
+@media (max-width: 1023px) {
+  .problem-split         { flex-direction: column; height: auto; }
+  .problem-split-left    { width: 100%; max-width: 100%; min-width: 0; }
+  .resume-split,
+  .roadmap-split,
+  .profile-split,
+  .sidebar-split         { grid-template-columns: 1fr !important; }
+  .settings-grid,
+  .col-3-grid            { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 767px) {
+  .settings-grid,
+  .col-3-grid            { grid-template-columns: 1fr !important; }
+}
+
+/* ─── TYPOGRAPHY ────────────────────────────────────────────────────── */
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  line-height: 1.7;
+  font-size: 15px;
+}
+p   { line-height: 1.72; }
+li  { line-height: 1.7; }
+
+/* Page titles */
+.page-title {
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.1 !important;
+  color: #f0f6ff !important;
+  margin-bottom: 10px !important;
+}
+.page-subtitle {
+  font-size: 1rem !important;
+  color: #4a6080 !important;
+  line-height: 1.65 !important;
+}
+/* Section headers inside cards */
+.section-title {
+  font-size: 1.0625rem !important;
+  font-weight: 700 !important;
+  color: #f0f6ff !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-bottom: 24px !important;
+}
+/* Card titles */
+.text-sm  { font-size: 0.9375rem; line-height: 1.65; }
+.text-xs  { font-size: 0.8125rem; line-height: 1.6;  }
+.text-base{ font-size: 1rem;      line-height: 1.7;  }
+
+/* Code / monospace */
+code, pre, textarea[spellcheck="false"] {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace !important;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+/* ─── FORM INPUTS ──────────────────────────────────────────────────── */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]) {
+  min-height: 48px;
+  padding: 12px 16px !important;
+  font-size: 0.9375rem !important;
+  font-family: inherit;
+  border-radius: 12px !important;
+  line-height: 1.5;
+  color: #f0f6ff;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+textarea {
+  padding: 14px 16px !important;
+  font-size: 0.9375rem !important;
+  font-family: inherit;
+  border-radius: 12px !important;
+  line-height: 1.65;
+  color: #f0f6ff;
+}
+select {
+  min-height: 44px;
+  padding: 10px 14px !important;
+  font-size: 0.9375rem !important;
+  border-radius: 12px !important;
+  color: #f0f6ff;
+}
+input:focus, textarea:focus, select:focus {
+  box-shadow: 0 0 0 3px rgba(29,78,216,0.16) !important;
+}
+
+/* ─── BUTTONS ──────────────────────────────────────────────────────── */
+/* All buttons get consistent height and padding */
+.h-7  { height: 30px  !important; }
+.h-8  { height: 34px  !important; }
+.h-9  { height: 40px  !important; }
+.h-10 { height: 44px  !important; }
+.h-11 { height: 48px  !important; }
+.h-13 { height: 52px  !important; }
+
+/* Pill/chip sizing */
+.chip {
+  height: 32px !important;
+  padding: 0 14px !important;
+  font-size: 0.78rem !important;
+  border-radius: 99px !important;
+}
+
+/* ─── TABLES ────────────────────────────────────────────────────────── */
+/* Leaderboard and other tables */
+th {
+  padding: 14px 24px !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.07em !important;
+}
+td {
+  padding: 16px 24px !important;
+  vertical-align: middle !important;
+}
+tr { transition: background 0.12s ease; }
+
+/* ─── SIDEBAR NAV ────────────────────────────────────────────────────── */
+nav a, nav button {
+  min-height: 44px;
+}
+
+/* ─── PROGRESS BARS ──────────────────────────────────────────────────── */
+.h-1    { height: 4px !important; }
+.h-1\\.5 { height: 5px !important; }
+.h-2    { height: 6px !important; }
+.h-2\\.5 { height: 7px !important; }
+.h-3    { height: 8px !important; }
+
+/* ─── SCROLL ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(37,99,235,0.3); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(37,99,235,0.6); }
+
+/* ─── HOVER LIFT ─────────────────────────────────────────────────────── */
+.hover-lift {
+  transition: transform 0.22s ease, box-shadow 0.22s ease !important;
+}
+.hover-lift:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 18px 56px rgba(0,0,0,0.5) !important;
+}
+
+/* ─── AI DRAWERS ──────────────────────────────────────────────────────── */
+.ai-drawer {
+  background: linear-gradient(160deg, #050d1f 0%, #030810 100%);
+  border-left: 1px solid rgba(59,130,246,0.18);
+  box-shadow: -8px 0 56px rgba(0,0,0,0.65);
+}
+@media (min-width: 1400px) { .ai-drawer { max-width: 520px !important; } }
+.ai-drawer { max-width: 480px; width: 100%; }
+
+/* ─── STAT CARDS EQUAL HEIGHT ─────────────────────────────────────────── */
+.grid > .glass,
+.grid > div > .glass {
+  height: 100%;
+}
+
+/* ─── LOADING / EMPTY STATES ─────────────────────────────────────────── */
+.flex.items-center.justify-center.h-64  { min-height: 280px; }
+.flex.items-center.justify-center.h-80  { min-height: 320px; }
+.flex.items-center.justify-center.h-32  { min-height: 140px; }
+
+/* ─── ANIMATION ──────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(147,197,253,0.1) 50%, transparent 100%);
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+/* ─── HEATMAP ─────────────────────────────────────────────────────────── */
+.heatmap-0 { background: rgba(59,130,246,0.06); border-radius: 3px; }
+.heatmap-1 { background: rgba(37,99,235,0.28);  border-radius: 3px; }
+.heatmap-2 { background: rgba(37,99,235,0.55);  border-radius: 3px; }
+.heatmap-3 { background: rgba(37,99,235,0.85);  border-radius: 3px; box-shadow: 0 0 6px rgba(37,99,235,0.45); }
+
+/* ─── TYPOGRAPHY ──────────────────────────────────────────────────── */
+body { font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif; line-height: 1.7; font-size: 15px; }
+p    { line-height: 1.72; }
+h1, h2, h3, h4, h5 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+
+.page-title    { font-size: clamp(1.75rem, 2.8vw, 2.25rem) !important; font-weight: 900 !important; letter-spacing: -0.035em !important; line-height: 1.1 !important; color: #f0f6ff !important; margin-bottom: 10px !important; }
+.page-subtitle { font-size: 1rem !important; color: #4a6080 !important; line-height: 1.65 !important; }
+.section-title { font-size: 1.0625rem !important; font-weight: 700 !important; color: #f0f6ff !important; display: flex !important; align-items: center !important; gap: 8px !important; margin-bottom: 24px !important; }
+.text-sm   { font-size: 0.9375rem; line-height: 1.65; }
+.text-xs   { font-size: 0.8125rem; line-height: 1.6; }
+.text-base { font-size: 1rem; line-height: 1.7; }
+code, pre, .font-mono { font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace !important; font-size: 0.875rem; line-height: 1.65; }
+
+/* ─── FORM INPUTS ──────────────────────────────────────────────────── */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]) { min-height: 48px; padding: 12px 16px !important; font-size: 0.9375rem !important; font-family: inherit; border-radius: 12px !important; line-height: 1.5; color: #f0f6ff; outline: none; }
+textarea { padding: 14px 16px !important; font-size: 0.9375rem !important; font-family: inherit; border-radius: 12px !important; line-height: 1.65; }
+select   { min-height: 44px; padding: 10px 14px !important; font-size: 0.9375rem !important; border-radius: 12px !important; color: #f0f6ff; }
+input:focus, textarea:focus, select:focus { box-shadow: 0 0 0 3px rgba(29,78,216,0.16) !important; }
+input::placeholder, textarea::placeholder { color: #2a4060; }
+
+/* ─── VERTICAL SECTION RHYTHM ──────────────────────────────────────── */
+.space-y-16 > * + * { margin-top: 64px !important; }
+.space-y-14 > * + * { margin-top: 56px !important; }
+.space-y-12 > * + * { margin-top: 48px !important; }
+.space-y-10 > * + * { margin-top: 40px !important; }
+.space-y-8  > * + * { margin-top: 32px !important; }
+.space-y-7  > * + * { margin-top: 28px !important; }
+.space-y-6  > * + * { margin-top: 24px !important; }
+.space-y-5  > * + * { margin-top: 20px !important; }
+.space-y-4  > * + * { margin-top: 16px !important; }
+.space-y-3  > * + * { margin-top: 12px !important; }
+.space-y-2  > * + * { margin-top: 8px !important; }
+.space-y-1  > * + * { margin-top: 4px !important; }
+
+/* ─── GRID GAP ──────────────────────────────────────────────────────── */
+.grid  { gap: 28px; }
+.gap-8 { gap: 32px !important; } .gap-7 { gap: 28px !important; } .gap-6 { gap: 24px !important; }
+.gap-5 { gap: 20px !important; } .gap-4 { gap: 16px !important; } .gap-3 { gap: 12px !important; }
+.gap-2 { gap: 8px !important; }  .gap-1 { gap: 4px !important;  }
+
+/* ─── MARGIN SCALE ──────────────────────────────────────────────────── */
+.mb-14 { margin-bottom: 56px !important; } .mb-12 { margin-bottom: 48px !important; }
+.mb-10 { margin-bottom: 40px !important; } .mb-8  { margin-bottom: 32px !important; }
+.mb-6  { margin-bottom: 24px !important; } .mb-5  { margin-bottom: 20px !important; }
+.mb-4  { margin-bottom: 16px !important; } .mb-3  { margin-bottom: 12px !important; }
+.mt-8  { margin-top: 32px !important; }    .mt-6  { margin-top: 24px !important; }
+.mt-4  { margin-top: 16px !important; }    .mt-3  { margin-top: 12px !important; }
+
+/* ─── CARD SYSTEM ──────────────────────────────────────────────────── */
+.glass {
+  border-radius: 18px !important;
+  background: linear-gradient(135deg, rgba(10,22,40,0.92) 0%, rgba(6,14,28,0.96) 100%) !important;
+  border: 1px solid rgba(59,130,246,0.14) !important;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(147,197,253,0.04) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.glass:hover {
+  border-color: rgba(59,130,246,0.25) !important;
+  box-shadow: 0 10px 48px rgba(0,0,0,0.5), inset 0 1px 0 rgba(147,197,253,0.06) !important;
+}
+
+/* Padding scale */
+.p-9 { padding: 36px !important; } .p-8 { padding: 32px !important; }
+.p-7 { padding: 28px !important; } .p-6 { padding: 24px !important; }
+.p-5 { padding: 20px !important; } .p-4 { padding: 16px !important; }
+
+/* Border radius */
+.rounded-2xl { border-radius: 18px !important; }
+.rounded-xl  { border-radius: 14px !important; }
+.rounded-lg  { border-radius: 10px !important; }
+.rounded-md  { border-radius: 8px !important; }
+.rounded     { border-radius: 6px !important; }
+
+/* Equal-height cards in grids */
+.grid > .glass { height: 100%; display: flex; flex-direction: column; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   SPLIT PANEL LAYOUTS — The most important section.
+   Every two-panel page gets a wide, breathing split.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Coding problem detail — full height side-by-side ── */
+.problem-split {
+  display: flex;
+  gap: 24px;
+  height: calc(100vh - 140px);
+  min-height: 560px;
+}
+.problem-split .problem-left  { width: 48%; min-width: 420px; display: flex; flex-direction: column; overflow: hidden; }
+.problem-split .problem-right { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+
+/* Coding page — force the lg:w-[45%] → 48% */
+.lg\:w-\[45\%\] { width: 48% !important; }
+.lg\:w-\[48\%\] { width: 48% !important; }
+[class*="w-[45%]"] { width: 48% !important; }
+[class*="w-[43%]"] { width: 46% !important; }
+
+/* ── Resume builder split ── */
+[class*="grid-cols-\[280px_1fr\]"] { grid-template-columns: 320px 1fr !important; gap: 36px !important; }
+[class*="grid-cols-\[300px_1fr\]"] { grid-template-columns: 340px 1fr !important; gap: 36px !important; }
+[class*="grid-cols-\[320px_1fr\]"] { grid-template-columns: 360px 1fr !important; gap: 36px !important; }
+[class*="grid-cols-\[340px_1fr\]"] { grid-template-columns: 380px 1fr !important; gap: 36px !important; }
+[class*="grid-cols-\[360px_1fr\]"] { grid-template-columns: 400px 1fr !important; gap: 36px !important; }
+[class*="grid-cols-\[380px_1fr\]"] { grid-template-columns: 420px 1fr !important; gap: 36px !important; }
+[class*="grid-cols-\[400px_1fr\]"] { grid-template-columns: 440px 1fr !important; gap: 36px !important; }
+[class*="grid-cols-\[420px_1fr\]"] { grid-template-columns: 460px 1fr !important; gap: 36px !important; }
+[class*="grid-cols-\[440px_1fr\]"] { grid-template-columns: 480px 1fr !important; gap: 36px !important; }
+
+/* ── 2-col grids ── */
+[class*="lg:grid-cols-2"]         { gap: 32px !important; }
+[class*="grid-cols-1 lg:grid-cols-2"] { gap: 32px !important; }
+
+/* ── 3-col grids ── */
+[class*="grid-cols-3"]            { gap: 28px !important; }
+[class*="sm:grid-cols-3"]         { gap: 28px !important; }
+[class*="lg:grid-cols-3"]         { gap: 28px !important; }
+[class*="xl:grid-cols-4"]         { gap: 28px !important; }
+
+/* ── Responsive: all splits collapse on tablet ── */
+@media (max-width: 1023px) {
+  .problem-split { flex-direction: column !important; height: auto !important; }
+  .problem-split .problem-left  { width: 100% !important; min-width: 0 !important; max-width: none !important; }
+  [class*="grid-cols-\[280px"] , [class*="grid-cols-\[300px"],
+  [class*="grid-cols-\[320px"] , [class*="grid-cols-\[340px"],
+  [class*="grid-cols-\[360px"] , [class*="grid-cols-\[380px"],
+  [class*="grid-cols-\[400px"] , [class*="grid-cols-\[420px"],
+  [class*="grid-cols-\[440px"] , [class*="grid-cols-\[460px"],
+  [class*="grid-cols-\[480px"] { grid-template-columns: 1fr !important; }
+  .settings-grid { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 767px) {
+  .settings-grid                { grid-template-columns: 1fr !important; }
+  [class*="grid-cols-3"]        { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 479px) {
+  [class*="grid-cols-3"]        { grid-template-columns: 1fr !important; }
+}
+
+/* ─── BUTTONS ──────────────────────────────────────────────────────── */
+.h-7  { height: 30px !important; } .h-8  { height: 34px !important; }
+.h-9  { height: 40px !important; } .h-10 { height: 44px !important; }
+.h-11 { height: 48px !important; } .h-13 { height: 52px !important; }
+
+/* ─── TABLE SPACING ─────────────────────────────────────────────────── */
+th  { padding: 14px 24px !important; font-size: 0.7rem !important; letter-spacing: 0.07em !important; }
+td  { padding: 16px 24px !important; vertical-align: middle !important; }
+tr  { transition: background 0.12s ease; }
+
+/* ─── PROGRESS BARS ─────────────────────────────────────────────────── */
+.h-1    { height: 4px !important; }
+.h-2    { height: 6px !important; }
+.h-3    { height: 8px !important; }
+
+/* ─── SIDEBAR NAV ────────────────────────────────────────────────────── */
+nav a, nav button { min-height: 44px; }
+
+/* ─── HOVER LIFT ──────────────────────────────────────────────────────── */
+.hover-lift { transition: transform 0.22s ease, box-shadow 0.22s ease !important; }
+.hover-lift:hover { transform: translateY(-4px) !important; box-shadow: 0 18px 56px rgba(0,0,0,0.5) !important; }
+
+/* ─── AI DRAWERS ──────────────────────────────────────────────────────── */
+.ai-drawer {
+  background: linear-gradient(160deg, #050d1f 0%, #030810 100%);
+  border-left: 1px solid rgba(59,130,246,0.18);
+  box-shadow: -8px 0 56px rgba(0,0,0,0.65);
+  max-width: 480px; width: 100%;
+}
+@media (min-width: 1400px) { .ai-drawer { max-width: 520px !important; } }
+
+/* ─── HEATMAP ─────────────────────────────────────────────────────────── */
+.heatmap-0 { background: rgba(59,130,246,0.06); border-radius: 3px; }
+.heatmap-1 { background: rgba(37,99,235,0.28);  border-radius: 3px; }
+.heatmap-2 { background: rgba(37,99,235,0.55);  border-radius: 3px; }
+.heatmap-3 { background: rgba(37,99,235,0.85);  border-radius: 3px; box-shadow: 0 0 6px rgba(37,99,235,0.45); }
+
+/* ─── SCROLLBAR ───────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(37,99,235,0.3); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(37,99,235,0.6); }
+
+/* ─── CHIP / PILL ─────────────────────────────────────────────────────── */
+.chip {
+  height: 32px !important; padding: 0 14px !important;
+  font-size: 0.78rem !important; border-radius: 99px !important;
+  display: inline-flex !important; align-items: center !important;
+}
+
+/* ─── SKELETON ─────────────────────────────────────────────────────────── */
+.skeleton { position: relative; overflow: hidden; background: rgba(59,130,246,0.07); border-radius: 8px; }
+.skeleton::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(147,197,253,0.1) 50%, transparent 100%);
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+@keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+/* ─── ANIMATIONS ────────────────────────────────────────────────────────── */
+@keyframes pulse-glow {
+  0%,100% { box-shadow: 0 0 16px rgba(37,99,235,0.45); }
+  50%      { box-shadow: 0 0 36px rgba(37,99,235,0.9), 0 0 64px rgba(37,99,235,0.3); }
+}
+.animate-pulse-glow { animation: pulse-glow 2.5s ease-in-out infinite; }

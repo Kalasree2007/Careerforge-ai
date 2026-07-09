@@ -1,0 +1,57 @@
+# ─── Python / Backend ────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.sqlite3
+*.db
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env.local
+
+# ⚠️  NEVER commit .env — it contains your secret keys
+backend/.env
+
+# Logs
+*.log
+*.pid
+
+# ─── Node / Frontend ─────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.cache/
+frontend/.parcel-cache/
+.npm/
+
+# Build outputs
+dist/
+build/
+
+# ─── Editor / OS ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ─── Kiro IDE ────────────────────────────────────────────────
+.kiro/
+
+# ─── Misc scripts ────────────────────────────────────────────
+polish.ps1
+polish2.ps1
+polish3.ps1
+polish-spacing.ps1
+spacious.ps1
